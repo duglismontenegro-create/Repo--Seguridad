@@ -1,0 +1,50 @@
+############################################################
+#  EVIDENCIA DE FUNCIONAMIENTO - RepoSeguridad             #
+#  Fecha: 2026-12-07T05:36:38.196Z                 #
+############################################################
+
+==================== ANTES (vulnerable) ====================
+
+GET /api/users/1 -> 200
+{"id":1,"username":"admin","role":"administrator","passwordHash":"hashed_secret_999"}
+
+POST /api/register { "role": "administrator" } -> 201
+{"id":3,"username":"hacker","role":"administrator"}
+
+GET /api/boom -> 500
+{"success":false,"error":"Fallo de conexion a postgres://admin:SuperSecreta@10.0.0.5:5432/produccion","stack":"Error: Fallo de conexion a postgres://admin:SuperSecreta@10.0.0.5:5432/produccion\n    at C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\insecure\\RepoSeguridad.insecure.js:66:11\n    at Layer.handleRequest (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\router\\lib\\layer.js:169:33)\n    at next (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\router\\lib\\route.js:163:13)\n    at Route.dispatch (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\router\\lib\\route.js:123:3)\n    at handle (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\router\\index.js:449:11)\n    at Layer.handleRequest (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\router\\lib\\layer.js:169:33)\n    at C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\router\\index.js:309:15\n    at processParams (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\router\\index.js:619:12)\n    at next (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\router\\index.js:305:5)\n    at read (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\body-parser\\lib\\read.js:59:5)","apiKey":"DEMO_API_KEY_HARDCODEADA_123456789"}
+
+==================== DESPUES (seguro) =====================
+
+GET /api/users/1 -> 200
+{"success":true,"data":{"id":1,"username":"admin","role":"administrator"}}
+
+GET /api/users/abc -> 400
+{"success":false,"message":"El ID proporcionado no es valido"}
+
+POST /api/register { "role": "administrator" } -> 400
+{"success":false,"message":"El rol proporcionado no es valido"}
+
+[ERROR] {
+  method: 'POST',
+  path: '/api/register',
+  status: 400,
+  message: 'Expected double-quoted property name in JSON at position 17 (line 1 column 18)',
+  stack: 'SyntaxError: Expected double-quoted property name in JSON at position 17 (line 1 column 18)\n' +
+    '    at JSON.parse (<anonymous>)\n' +
+    '    at parse (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\body-parser\\lib\\types\\json.js:93:21)\n' +
+    '    at C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\body-parser\\lib\\read.js:194:18\n' +
+    '    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)\n' +
+    '    at invokeCallback (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\raw-body\\index.js:238:16)\n' +
+    '    at done (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\raw-body\\index.js:227:7)\n' +
+    '    at IncomingMessage.onEnd (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\raw-body\\index.js:287:7)\n' +
+    '    at IncomingMessage.emit (node:events:509:28)\n' +
+    '    at endReadableNT (node:internal/streams/readable:1729:12)\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)'
+}
+POST /api/register (JSON malformado) -> 400
+{"success":false,"message":"La solicitud no es valida"}
+
+CONCLUSION:
+- ANTES: se filtran passwordHash, stack trace, credenciales y se permite rol administrator.
+- DESPUES: solo se devuelve informacion no sensible y mensajes de error genericos.

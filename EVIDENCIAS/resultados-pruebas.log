@@ -1,0 +1,35 @@
+✔ DESPUES - GET /api/users/1 no expone el hash de la contrasena (97.512ms)
+✔ DESPUES - GET /api/users/abc rechaza un ID invalido sin filtrar detalles (15.2449ms)
+✔ DESPUES - GET /api/users/999 responde 404 controlado (13.9586ms)
+✔ DESPUES - POST /api/register no permite escalar a rol administrator (38.5561ms)
+✔ DESPUES - POST /api/register crea un usuario valido sin datos sensibles (10.5076ms)
+[ERROR] {
+  method: 'POST',
+  path: '/api/register',
+  status: 400,
+  message: 'Expected double-quoted property name in JSON at position 17 (line 1 column 18)',
+  stack: 'SyntaxError: Expected double-quoted property name in JSON at position 17 (line 1 column 18)\n' +
+    '    at JSON.parse (<anonymous>)\n' +
+    '    at parse (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\body-parser\\lib\\types\\json.js:93:21)\n' +
+    '    at C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\body-parser\\lib\\read.js:194:18\n' +
+    '    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)\n' +
+    '    at invokeCallback (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\raw-body\\index.js:238:16)\n' +
+    '    at done (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\raw-body\\index.js:227:7)\n' +
+    '    at IncomingMessage.onEnd (C:\\Users\\User\\OneDrive\\Escritorio\\Repo seguridad\\node_modules\\raw-body\\index.js:287:7)\n' +
+    '    at IncomingMessage.emit (node:events:509:28)\n' +
+    '    at endReadableNT (node:internal/streams/readable:1729:12)\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)'
+}
+✔ DESPUES - un JSON malformado no expone el stack trace del servidor (14.9456ms)
+✔ DESPUES - una ruta inexistente responde 404 generico (8.6969ms)
+✔ ANTES - GET /api/users/1 SI expone el hash de la contrasena (7.6836ms)
+✔ ANTES - POST /api/register SI permite escalar a rol administrator (8.2152ms)
+✔ ANTES - /api/boom SI filtra stack trace, credenciales y API key (7.5617ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 582.4808
